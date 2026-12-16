@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101820">
+<title>TEMURIY HISTORY GIS | Digital Historical Classroom</title>
+<link rel="preconnect" href="https://unpkg.com">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{--bg:#0d151c;--panel:#14212b;--panel2:#1a2b36;--gold:#d8b56d;--gold2:#f0d99e;--ink:#f4efe3;--muted:#a9b6bb;--line:#30434e;--teal:#77b9ad;--blue:#91a9d4;--red:#c77d76;--shadow:0 16px 42px #0005}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}button,input{font:inherit}button{cursor:pointer}
+.topbar{height:auto;min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 22px;background:linear-gradient(110deg,#14232d,#1c3039);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:1000}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}.seal{width:43px;height:43px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:23px;flex:none}.brand h1{font-family:Georgia,serif;font-size:17px;letter-spacing:2px;color:var(--gold2);margin:0}.brand p{font-size:10px;letter-spacing:1.1px;color:var(--muted);margin:4px 0 0}.top-actions{display:flex;gap:8px;align-items:center}.pill{border:1px solid #6c6046;color:var(--gold2);border-radius:30px;padding:7px 11px;font-size:10px;white-space:nowrap}
+.btn{border:1px solid #52636c;background:#243944;color:var(--ink);border-radius:8px;padding:9px 12px;font-size:12px;transition:.2s}.btn:hover{border-color:var(--gold);color:var(--gold2)}.btn.primary{background:var(--gold);color:#17212a;border-color:var(--gold);font-weight:700}.btn.ghost{background:transparent}
+.nav{display:flex;gap:6px;padding:10px 22px;background:#111c24;border-bottom:1px solid var(--line);overflow:auto}.nav button{border:0;background:transparent;color:var(--muted);padding:9px 13px;border-radius:7px;font-size:12px;white-space:nowrap}.nav button.active,.nav button:hover{background:#253943;color:var(--gold2)}
+main{max-width:1600px;margin:auto;padding:18px}.view{display:none}.view.active{display:block}
+.hero{display:grid;grid-template-columns:1.3fr .7fr;gap:16px;margin-bottom:17px}.hero-main{padding:24px;border:1px solid #4d4a3c;border-radius:14px;background:linear-gradient(115deg,#1c3038dd,#17232bdc),url('https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1400&q=80') center/cover;box-shadow:var(--shadow);min-height:205px}.eyebrow{font-size:10px;color:var(--gold);letter-spacing:2px;text-transform:uppercase}.hero h2{font:clamp(25px,3vw,39px)/1.12 Georgia,serif;margin:12px 0;color:#fff1d0;max-width:720px}.hero p{font-size:13px;line-height:1.7;color:#d3d9d7;max-width:690px}.hero-side{display:grid;grid-template-columns:1fr 1fr;gap:10px}.metric{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:17px;display:flex;flex-direction:column;justify-content:center}.metric strong{font:25px Georgia,serif;color:var(--gold2)}.metric span{font-size:11px;color:var(--muted);margin-top:5px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:20px 0 11px}.section-head h2{font:22px Georgia,serif;color:var(--gold2);margin:0}.section-head p{font-size:11px;color:var(--muted);margin:4px 0 0}
+.workspace{display:grid;grid-template-columns:245px minmax(0,1fr) 290px;gap:12px;align-items:stretch}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}.panel-title{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin:1px 0 12px}.map-panel{padding:10px}.map-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 5px 10px}.map-head b{font-size:13px}.map-head span{font-size:10px;color:var(--muted)}#map{height:530px;border-radius:9px;background:#d9d0bd;z-index:1}
+.filter{display:flex;align-items:center;gap:8px;background:#101c24;border:1px solid #2e414b;padding:9px;border-radius:8px;margin:7px 0;font-size:11px;color:#d9e0dc;cursor:pointer}.filter input{accent-color:var(--gold)}.swatch{width:9px;height:9px;border-radius:50%;flex:none}.help{font-size:10px;line-height:1.6;color:var(--muted);margin-top:12px}.detail-card{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:13px}.detail-card h3{font:19px Georgia,serif;color:var(--gold2);margin:5px 0 9px}.detail-card p{font-size:11px;line-height:1.7;color:#d2dcda;margin:0}.tag{font-size:9px;letter-spacing:1px;text-transform:uppercase;color:var(--teal)}.question{margin-top:10px;border-left:2px solid var(--gold);padding:8px 0 8px 10px;font-size:11px;line-height:1.6;color:#e5d8b9}
+.legend{display:grid;gap:7px;margin-top:13px;font-size:10px;color:var(--muted)}.legend span{display:flex;align-items:center;gap:8px}
+.timeline{margin-top:12px;padding:13px;background:#111d25;border:1px solid var(--line);border-radius:10px}.timeline-row{display:flex;justify-content:space-between;align-items:center;font-size:11px}.timeline-year{font:23px Georgia,serif;color:var(--gold2)}input[type=range]{width:100%;accent-color:var(--gold);margin:13px 0 6px}.ticks{display:flex;justify-content:space-between;color:var(--muted);font-size:9px}.period-note{font-size:11px;color:#c6d0cf;line-height:1.6;margin-top:8px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}.topic{background:linear-gradient(145deg,#1b303a,#14212b);border:1px solid var(--line);border-radius:12px;padding:15px;min-height:145px}.topic .ico{font-size:22px}.topic h3{font:17px Georgia,serif;color:var(--gold2);margin:10px 0 6px}.topic p{font-size:11px;line-height:1.6;color:var(--muted);margin:0}
+.content-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.content-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:17px}.content-card h3{font:19px Georgia,serif;color:var(--gold2);margin:0 0 9px}.content-card p,.content-card li{font-size:12px;line-height:1.7;color:#d1dad8}.content-card ul{padding-left:18px;margin:8px 0}
+.quiz-q{padding:14px 0;border-bottom:1px solid var(--line)}.quiz-q:last-child{border:0}.quiz-q h4{font-size:13px;line-height:1.5;margin:0 0 10px}.option{display:block;padding:8px 10px;margin:6px 0;border:1px solid #344852;border-radius:8px;font-size:11px;color:#d6dfdc;cursor:pointer}.option input{accent-color:var(--gold);margin-right:7px}.feedback{font-size:11px;margin-top:9px;line-height:1.6}.source-list{display:grid;gap:10px}.source{padding:12px;border:1px solid var(--line);border-radius:9px;background:#111d25}.source b{display:block;font-size:12px;color:var(--gold2);margin-bottom:5px}.source p{font-size:10px;line-height:1.6;color:var(--muted);margin:0 0 7px}.source a{font-size:10px;color:var(--teal);overflow-wrap:anywhere}
+.footer{border-top:1px solid var(--line);padding:18px 22px;color:var(--muted);font-size:10px;line-height:1.7;margin-top:25px}.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#172832;color:#f4efe3}.leaflet-popup-content{font-size:11px;line-height:1.55}.leaflet-popup-content b{color:#f0d99e}.leaflet-control-layers{background:#172832!important;color:#eee!important;border:1px solid #52636c!important}
+@media(max-width:1150px){.workspace{grid-template-columns:220px minmax(0,1fr)}.right-panel{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px}.right-panel .panel-title{grid-column:1/-1}.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.topbar{padding:11px 13px}.brand h1{font-size:14px;letter-spacing:1px}.brand p{font-size:8px}.pill{display:none}.nav{padding:8px 10px}main{padding:11px}.hero{grid-template-columns:1fr}.hero-main{padding:19px}.hero-side{grid-template-columns:repeat(4,1fr)}.metric{padding:10px}.metric strong{font-size:18px}.metric span{font-size:9px}.workspace{display:flex;flex-direction:column}.left-panel{order:2}.map-panel{order:1}.right-panel{order:3;display:block}.right-panel .panel-title{margin-top:0}#map{height:55vh;min-height:390px}.map-head{align-items:flex-start;flex-direction:column}.content-grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}.section-head h2{font-size:19px}}
+@media(max-width:390px){.cards{grid-template-columns:1fr}.hero-side{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="brand"><div class="seal">✧</div><div><h1>TEMURIY HISTORY GIS</h1><p>DIGITAL HISTORICAL CLASSROOM · O‘QUV-METODIK PLATFORMASI</p></div></div>
+ <div class="top-actions"><span class="pill">1370–1507 · TARIXIY ATLAS</span><button class="btn ghost" onclick="window.print()">Chop etish</button></div>
+</header>
+<nav class="nav" aria-label="Asosiy menyu">
+ <button class="active" data-view="dashboard">Bosh sahifa</button><button data-view="atlas">Interaktiv atlas</button><button data-view="lesson">Dars metodikasi</button><button data-view="quiz">Bilimni tekshirish</button><button data-view="sources">Manbalar</button>
+</nav>
+<main>
+<section class="view active" id="dashboard">
+ <div class="hero">
+  <div class="hero-main"><div class="eyebrow">Tarixiy geografiya · Raqamli ta’lim</div><h2>O‘tmishni xaritada kashf eting</h2><p>Temuriylar davri tarixini hozirgi O‘zbekiston hududidagi shaharlar, me’moriy yodgorliklar va tarixiy jarayonlar orqali o‘rganish uchun interaktiv o‘quv muhiti.</p><button class="btn primary" onclick="showView('atlas')">Atlasni ochish ↗</button></div>
+  <div class="hero-side"><div class="metric"><strong>1370–1507</strong><span>O‘quv davri</span></div><div class="metric"><strong>4</strong><span>Tarixiy yo‘nalish</span></div><div class="metric"><strong>10</strong><span>Namuna obyekt</span></div><div class="metric"><strong>5</strong><span>O‘quv bo‘limi</span></div></div>
+ </div>
+ <div class="section-head"><div><h2>Tarixni to‘rt yo‘nalishda o‘rganish</h2><p>Xarita qatlamlari mavzularni alohida tahlil qilishga yordam beradi.</p></div></div>
+ <div class="cards">
+  <article class="topic"><div class="ico">♜</div><h3>Siyosiy tarix</h3><p>Davlat markazlari, sulolaviy jarayonlar va shaharlarning siyosiy ahamiyati.</p></article>
+  <article class="topic"><div class="ico">⚖</div><h3>Iqtisodiy tarix</h3><p>Voha xo‘jaligi, hunarmandchilik, savdo va mintaqalararo aloqalar.</p></article>
+  <article class="topic"><div class="ico">✧</div><h3>Madaniy tarix</h3><p>Me’morchilik, ilm-fan, san’at va tarixiy yodgorliklar.</p></article>
+  <article class="topic"><div class="ico">⌖</div><h3>Harbiy-siyosiy geografiya</h3><p>Davlat mudofaasi va tarixiy jarayonlarning makon bilan bog‘liqligi; umumiy tarixiy kontekst.</p></article>
+ </div>
+ <div class="section-head"><div><h2>O‘quv maqsadi</h2><p>Talabada xarita bilan ishlash va tarixiy fikrlash ko‘nikmalarini rivojlantirish.</p></div></div>
+ <div class="content-grid">
+  <div class="content-card"><h3>Talaba nimalarni bajara oladi?</h3><ul><li>Tarixiy obyektlarning geografik o‘rnini aniqlaydi.</li><li>Tarixiy manba va xarita ma’lumotlarini taqqoslaydi.</li><li>Vaqt va makon o‘rtasidagi bog‘liqlikni izohlaydi.</li><li>Dalillarga tayangan tarixiy xulosa tuzadi.</li></ul></div>
+  <div class="content-card"><h3>Ilmiy aniqlik tamoyili</h3><p>Platforma hozirgi O‘zbekiston hududini tadqiqot doirasi sifatida oladi. Bu zamonaviy davlat chegarasi Temuriylar davridagi siyosiy chegara bo‘lgan degani emas. Tarixiy chegaralar faqat alohida manbali qatlam sifatida berilishi kerak.</p></div>
+ </div>
+</section>
+<section class="view" id="atlas">
+ <div class="section-head"><div><h2>Interaktiv tarixiy atlas</h2><p>Nuqtani tanlang, qatlamlarni boshqaring va vaqt shkalasini o‘zgartiring.</p></div><span class="pill">O‘QUV XARITASI</span></div>
+ <div class="workspace">
+  <aside class="panel left-panel">
+   <div class="panel-title">Mavzuli qatlamlar</div>
+   <label class="filter"><input type="checkbox" data-layer="political" checked><i class="swatch" style="background:#d8b56d"></i>Siyosiy markazlar</label>
+   <label class="filter"><input type="checkbox" data-layer="culture" checked><i class="swatch" style="background:#77b9ad"></i>Madaniyat va me’morchilik</label>
+   <label class="filter"><input type="checkbox" data-layer="economy" checked><i class="swatch" style="background:#91a9d4"></i>Iqtisodiyot va savdo</label>
+   <label class="filter"><input type="checkbox" data-layer="military" checked><i class="swatch" style="background:#c77d76"></i>Harbiy-siyosiy geografiya</label>
+   <div class="legend"><span><i class="swatch" style="background:#d8b56d"></i>Siyosiy obyekt</span><span><i class="swatch" style="background:#77b9ad"></i>Madaniy obyekt</span><span><i class="swatch" style="background:#91a9d4"></i>Iqtisodiy obyekt</span><span><i class="swatch" style="background:#c77d76"></i>Harbiy-tarixiy kontekst</span></div>
+   <p class="help">Xaritadagi belgini bosing. Obyekt kartasida qisqa izoh va muhokama savoli ochiladi. Qatlamlarni birgalikda yoki alohida ko‘rish mumkin.</p>
+   <button class="btn" id="resetMap" style="width:100%;margin-top:10px">Xaritani qayta tiklash</button>
+  </aside>
+  <div class="panel map-panel">
+   <div class="map-head"><b>Hozirgi O‘zbekiston hududidagi tarixiy obyektlar</b><span>Nuqtalar — taxminiy zamonaviy koordinatalar</span></div>
+   <div id="map"></div>
+   <div class="timeline"><div class="timeline-row"><span>Tarixiy vaqt shkalasi</span><strong class="timeline-year" id="yearLabel">1400</strong></div><input type="range" id="year" min="1370" max="1507" value="1400"><div class="ticks"><span>1370</span><span>1405</span><span>1447</span><span>1469</span><span>1507</span></div><div class="period-note" id="periodNote">Amir Temur hukmronligi va Samarqandning siyosiy markaz sifatida yuksalishi.</div></div>
+  </div>
+  <aside class="panel right-panel">
+   <div class="panel-title">Tarixiy obyekt kartasi</div>
+   <div class="detail-card" id="detail"><div class="tag">Xaritadan obyekt tanlang</div><h3>Tarixni makonda o‘rganing</h3><p>Shahar yoki yodgorlik belgisini tanlang. Bu yerda obyektning tarixiy ahamiyati va dars uchun savol ko‘rsatiladi.</p><div class="question">Boshlang‘ich savol: Samarqandning siyosiy va madaniy markaz sifatidagi mavqei qanday shakllangan?</div></div>
+   <div class="help">Metodik tavsiya: talaba javobini xaritadagi joylashuv, vaqt va tarixiy manba bilan asoslasin.</div>
+  </aside>
+ </div>
+</section>
+<section class="view" id="lesson">
+ <div class="section-head"><div><h2>Dars metodikasi</h2><p>Amaliy mashg‘ulot va ochiq dars uchun tayyor namunaviy ishlanma.</p></div></div>
+ <div class="content-grid">
+  <div class="content-card"><h3>Mashg‘ulot mavzusi</h3><p><b>Temuriylar davrida hozirgi O‘zbekiston hududining siyosiy, iqtisodiy va madaniy geografiyasi.</b></p><p><b>Maqsad:</b> tarixiy voqea va jarayonlarni makon bilan bog‘lab tahlil qilish, raqamli xaritadan foydalanish ko‘nikmasini shakllantirish.</p><p><b>Metodlar:</b> muammoli ta’lim, xarita bilan ishlash, qiyosiy tahlil, kichik guruhlar va dalillash.</p></div>
+  <div class="content-card"><h3>Kutiladigan natijalar</h3><ul><li>Talaba kamida uchta tarixiy obyektni xaritadan topadi.</li><li>Obyektlarning tarixiy vazifasini izohlaydi.</li><li>Vaqt shkalasi va qatlamlar yordamida taqqoslaydi.</li><li>Manbaga tayangan qisqa xulosa beradi.</li></ul></div>
+  <div class="content-card"><h3>45 daqiqalik dars rejasi</h3><ul><li><b>5 daqiqa:</b> muammoli savol va mavzuga kirish.</li><li><b>10 daqiqa:</b> o‘qituvchi atlas qatlamlarini namoyish etadi.</li><li><b>15 daqiqa:</b> guruhlar shahar va yodgorliklarni tahlil qiladi.</li><li><b>10 daqiqa:</b> guruhlar xarita asosida xulosalarini taqdim etadi.</li><li><b>5 daqiqa:</b> test va refleksiya.</li></ul></div>
+  <div class="content-card"><h3>Guruh topshiriqlari</h3><ul><li><b>1-guruh — Siyosiy tarix:</b> Samarqand va boshqa markazlarning o‘rnini taqqoslang.</li><li><b>2-guruh — Iqtisodiy tarix:</b> vohalar va savdo aloqalarining geografik ahamiyatini muhokama qiling.</li><li><b>3-guruh — Madaniy tarix:</b> Samarqand va Shahrisabz yodgorliklarini tarixiy manba sifatida tahlil qiling.</li><li><b>4-guruh — Tarixiy geografiya:</b> vaqt va makon o‘zgarishini xarita qatlamlari orqali izohlang.</li></ul></div>
+  <div class="content-card"><h3>Baholash mezoni — 10 ball</h3><ul><li>Tarixiy obyektni to‘g‘ri aniqlash — 2 ball.</li><li>Tarixiy izohning aniqligi — 3 ball.</li><li>Xarita va manbadan foydalanish — 3 ball.</li><li>Mustaqil xulosa va taqdimot — 2 ball.</li></ul></div>
+  <div class="content-card"><h3>O‘qituvchi uchun eslatma</h3><p>Xaritadagi markerlar o‘quv maqsadidagi joylashuv ko‘rsatkichlaridir. Ular tarixiy hudud yoki aniq arxeologik koordinatalarni anglatmaydi. Darsdan oldin obyektlar bo‘yicha mahalliy ilmiy adabiyot va birlamchi manbalarni qo‘shing.</p></div>
+ </div>
+</section>
+<section class="view" id="quiz">
+ <div class="section-head"><div><h2>Bilimni tekshirish</h2><p>5 ta namunaviy savol. Javoblaringizni tanlab natijani tekshiring.</p></div></div>
+ <div class="content-card" id="quizBox">
+  <div class="quiz-q"><h4>1. Amir Temur 1370-yilda qaysi shaharni o‘z davlatining poytaxtiga aylantirdi?</h4><label class="option"><input type="radio" name="q1" value="a"> Buxoro</label><label class="option"><input type="radio" name="q1" value="b"> Samarqand</label><label class="option"><input type="radio" name="q1" value="c"> Toshkent</label></div>
+  <div class="quiz-q"><h4>2. Samarqandning Temuriylar davridagi yuksalishini tasdiqlovchi muhim manbalardan biri qaysi?</h4><label class="option"><input type="radio" name="q2" value="a"> Faqat zamonaviy shahar xaritasi</label><label class="option"><input type="radio" name="q2" value="b"> Faqat og‘zaki taxminlar</label><label class="option"><input type="radio" name="q2" value="c"> UNESCO tavsifi va tarixiy-arxeologik tadqiqotlar</label></div>
+  <div class="quiz-q"><h4>3. Oqsaroy yodgorligi qaysi tarixiy shahar bilan bog‘liq?</h4><label class="option"><input type="radio" name="q3" value="a"> Shahrisabz</label><label class="option"><input type="radio" name="q3" value="b"> Termiz</label><label class="option"><input type="radio" name="q3" value="c"> Andijon</label></div>
+  <div class="quiz-q"><h4>4. GIS xaritasidagi vaqt shkalasi qanday metodik vazifani bajaradi?</h4><label class="option"><input type="radio" name="q4" value="a"> Faqat xarita rangini o‘zgartiradi</label><label class="option"><input type="radio" name="q4" value="b"> Voqea va obyektlarni tarixiy davr bilan bog‘lashga yordam beradi</label><label class="option"><input type="radio" name="q4" value="c"> Tarixiy manbalarni almashtiradi</label></div>
+  <div class="quiz-q"><h4>5. Hozirgi O‘zbekiston chegarasini Temuriylar davri chegarasi deb ko‘rsatish to‘g‘rimi?</h4><label class="option"><input type="radio" name="q5" value="a"> Ha, ular aynan bir xil</label><label class="option"><input type="radio" name="q5" value="b"> Faqat xarita chiroyli ko‘rinishi uchun</label><label class="option"><input type="radio" name="q5" value="c"> Yo‘q, tarixiy chegaralar alohida manbalar asosida tiklanadi</label></div>
+  <button class="btn primary" id="checkQuiz">Natijani tekshirish</button> <button class="btn" id="retryQuiz">Qayta boshlash</button><div class="feedback" id="quizResult" aria-live="polite"></div>
+ </div>
+</section>
+<section class="view" id="sources">
+ <div class="section-head"><div><h2>Ilmiy manbalar va foydalanish</h2><p>Platforma uchun tayanch bo‘ladigan akademik va institutsional manbalar.</p></div></div>
+ <div class="source-list">
+  <article class="source"><b>Svat Soucek — “Timur and the Timurids”</b><p><i>A History of Inner Asia</i>, Cambridge University Press. Temuriylar davri, siyosiy kontekst va sulola tarixiga umumiy ilmiy kirish.</p><a href="https://www.cambridge.org/core/books/abs/history-of-inner-asia/timur-and-the-timurids/EDCB0CBC613DC35ED74785C0DD97EB62" target="_blank" rel="noopener">Cambridge University Press maqolasi ↗</a></article>
+  <article class="source"><b>Beatrice Forbes Manz — “Tamerlane and the Timurids”</b><p><i>Oxford Research Encyclopedia of Asian History</i>. Temuriylar davlatining shakllanishi, hukmdorlar davri va 1507-yildagi siyosiy yakun haqida ilmiy sharh.</p><a href="https://academic.oup.com/edited-volume/61799/chapter-abstract/546289926" target="_blank" rel="noopener">Oxford Research Encyclopedia ↗</a></article>
+  <article class="source"><b>UNESCO — “Samarkand: Crossroad of Cultures”</b><p>Samarqandning XIV–XV asrlardagi rivoji va asosiy me’moriy ansambllari bo‘yicha rasmiy meros tavsifi.</p><a href="https://whc.unesco.org/en/list/603/" target="_blank" rel="noopener">UNESCO World Heritage Centre ↗</a></article>
+  <article class="source"><b>UNESCO Silk Roads Programme — “Balkh and Samarkand under Timur”</b><p>Temur davrida Samarqandning poytaxt sifatidagi o‘rni va Movarounnahr tarixiy konteksti bo‘yicha material.</p><a href="https://en.unesco.org/silkroad/sites/default/files/knowledge-bank-article/vol_IVa%20silk%20road_central%20asia%20under%20timur.pdf" target="_blank" rel="noopener">UNESCO Silk Roads PDF ↗</a></article>
+  <article class="source"><b>Encyclopaedia Iranica — “Samarqand: History and Archaeology”</b><p>Samarqandning tarixiy rivoji, Temur davridagi poytaxt maqomi, shahar devorlari va me’moriy inshootlar haqida ilmiy maqola.</p><a href="https://www.iranicaonline.org/articles/samarqand/i-history-and-archaeology/" target="_blank" rel="noopener">Encyclopaedia Iranica ↗</a></article>
+ </div>
+ <div class="content-card" style="margin-top:13px"><h3>Ma’lumotlar mas’uliyati</h3><p>Bu versiya o‘quv prototipidir. Tarixiy chegaralar, savdo yo‘llari, aniq voqea sanalari va arxeologik koordinatalar hali to‘liq GIS ma’lumotlar to‘plami sifatida kiritilmagan. Keyingi ilmiy tahrirda har bir obyektga manba, sana, aniqlik darajasi va izoh biriktirilishi lozim.</p></div>
+</section>
+</main>
+<footer class="footer">TEMURIY HISTORY GIS · Tarix o‘qitish metodikasi uchun o‘quv prototipi.<br>Xarita qatlamlari OpenStreetMap ma’lumotlaridan foydalanadi. © OpenStreetMap contributors. Xarita internet aloqasini talab qiladi. Tarixiy obyektlar nuqtalari o‘quv maqsadida taxminiy joylashtirilgan.</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const data=[
+{name:"Samarqand",xy:[39.6542,66.9597],cats:["political","culture","economy"],period:[1370,1507],tag:"Poytaxt va madaniy markaz",desc:"1370-yilda Temur Samarqandni poytaxtga aylantirdi. Shahar XIV–XV asrlarda siyosiy markaz bo‘lish bilan birga yirik me’morchilik, hunarmandchilik va ilm-fan markazi sifatida rivojlandi.",q:"Samarqandning poytaxt maqomi shaharsozlik va madaniy hayotga qanday ta’sir ko‘rsatdi?"},
+{name:"Shahrisabz (Kesh)",xy:[39.0578,66.8342],cats:["political","culture"],period:[1370,1507],tag:"Kesh va me’moriy meros",desc:"Kesh nomi bilan ham tanilgan Shahrisabz Temur tug‘ilgan hudud sifatida Temuriylar tarixida alohida o‘rin tutadi. Oqsaroy majmuasi bu yerning muhim me’moriy yodgorligidir.",q:"Oqsaroy kabi monumental inshootlar hukmdorlik va siyosiy ramziylik haqida qanday dalil beradi?"},
+{name:"Buxoro",xy:[39.7681,64.4556],cats:["culture","economy","political"],period:[1370,1507],tag:"Qadimiy shahar va voha",desc:"Buxoro qadimiy shahar, hunarmandchilik va diniy-ilmiy an’analar markazi bo‘lgan. Uni Temuriylar davri tarixida o‘rganishda shahar va vohaning uzoq davom etgan tarixiy rolini farqlash muhim.",q:"Buxoroning uzoq tarixiy an’analari uning mintaqaviy mavqeini qanday shakllantirgan?"},
+{name:"Toshkent (Shosh)",xy:[41.2995,69.2401],cats:["political","economy"],period:[1370,1507],tag:"Shosh vohasi",desc:"Shosh nomi bilan tanilgan hudud Movarounnahrning shimoli-sharqiy qismidagi muhim voha edi. Uning geografik o‘rni mintaqalararo aloqalarni o‘rganishda ahamiyatlidir.",q:"Shosh vohasining geografik o‘rni mintaqaviy aloqalarni tushunishda qanday yordam beradi?"},
+{name:"Termiz",xy:[37.2242,67.2783],cats:["economy","culture"],period:[1370,1507],tag:"Amudaryo bo‘yidagi tarixiy hudud",desc:"Termiz Amudaryo bo‘yidagi qadimiy tarixiy markazdir. Daryo va janubiy yo‘nalishlar uning uzoq tarixiy aloqalarida muhim geografik omil bo‘lgan.",q:"Daryo bo‘yidagi joylashuv shaharlararo aloqalar va xo‘jalik hayotiga qanday ta’sir ko‘rsatishi mumkin?"},
+{name:"Qarshi (Nasaf)",xy:[38.8610,65.7847],cats:["economy","political"],period:[1370,1507],tag:"Qashqadaryo vohasi",desc:"Nasaf va keyingi Qarshi hududi Qashqadaryo vohasining tarixiy geografiyasini o‘rganish uchun muhim. Vohadagi dehqonchilik va yo‘llar tarixiy xo‘jalik hayotining muhim omillaridir.",q:"Vohalarning tabiiy sharoiti aholi joylashuvi va xo‘jalik turlariga qanday ta’sir qilgan?"},
+{name:"Urganch va Xorazm vohasi",xy:[41.5500,60.6333],cats:["political","economy"],period:[1370,1507],tag:"Xorazm tarixiy geografiyasi",desc:"Xorazm vohasi Amudaryoning quyi oqimi bilan bog‘liq tarixiy-madaniy mintaqadir. Bu nuqta voha, suv resurslari va shaharlar tarixini muhokama qilish uchun kiritilgan.",q:"Suv resurslari va voha geografiyasi Xorazmning tarixiy taraqqiyotiga qanday ta’sir qilgan?"},
+{name:"Andijon va Farg‘ona vodiysi",xy:[40.7833,72.3333],cats:["economy","political"],period:[1370,1507],tag:"Farg‘ona vodiysi",desc:"Farg‘ona vodiysi sharqiy Movarounnahrning muhim tarixiy-geografik hududidir. Andijon nuqtasi vodiyning shaharlar tarmog‘i va xo‘jalik hayotini o‘rganish uchun berilgan.",q:"Farg‘ona vodiysining tabiiy geografiyasi shaharlar va xo‘jalik aloqalariga qanday ta’sir ko‘rsatgan?"},
+{name:"Oqsaroy",xy:[39.0567,66.8333],cats:["culture"],period:[1380,1507],tag:"Shahrisabz me’moriy yodgorligi",desc:"Oqsaroy Shahrisabzdagi Temur davri me’morchiligining mashhur yodgorligidir. Uning qurilishi XIV asr oxirida boshlangan. Yodgorlik me’morchilik, homiylik va siyosiy ramziylik mavzularini o‘rganishga xizmat qiladi.",q:"Me’moriy yodgorlikni tarixiy manba sifatida tahlil qilganda qaysi belgilarni kuzatish kerak?"},
+{name:"Go‘ri Amir",xy:[39.6525,66.9590],cats:["culture"],period:[1404,1507],tag:"Temuriylar maqbarasi",desc:"Samarqanddagi Go‘ri Amir majmuasi Temuriylar sulolasi xotirasi va me’moriy merosi bilan bog‘liq. Majmua Temur va uning avlodlari davridagi sulolaviy xotira mavzusini o‘rganishda muhim.",q:"Maqbara va memorial me’morchilik sulolaviy xotirani qanday ifodalaydi?"},
+{name:"Ulug‘bek rasadxonasi",xy:[39.6760,66.9750],cats:["culture"],period:[1420,1507],tag:"Ilm-fan va astronomiya",desc:"Ulug‘bek rasadxonasi XV asr Samarqandidagi ilmiy muhitning muhim yodgorligidir. Rasadxona astronomik kuzatuvlar va ilmiy homiylik tarixini o‘rganishga imkon beradi.",q:"Rasadxona kabi ilmiy muassasalar davlat va jamiyat madaniy hayotida qanday o‘rin tutadi?"},
+{name:"Bibixonim masjidi",xy:[39.6600,66.9870],cats:["culture"],period:[1399,1507],tag:"Me’moriy ansambl",desc:"Bibixonim masjidi Temur davrida Samarqandda barpo etilgan yirik me’moriy inshootlardan biridir. U shaharsozlik va monumental me’morchilikning rivojini ko‘rsatadi.",q:"Yirik jamoat inshootlari shahar makoni va ijtimoiy hayot haqida nimalarni anglatadi?"}
+];
+const palette={political:"#d8b56d",culture:"#77b9ad",economy:"#91a9d4",military:"#c77d76"};
+let map,groups={},markers=[];
+function showView(id){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===id));if(id==="atlas"&&map){setTimeout(()=>map.invalidateSize(),100)}window.scrollTo({top:0,behavior:"smooth"})}
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
+function initMap(){
+ map=L.map("map",{scrollWheelZoom:true}).setView([40.15,66.6],6);
+ L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:"&copy; OpenStreetMap contributors"}).addTo(map);
+ Object.keys(palette).forEach(k=>groups[k]=L.layerGroup().addTo(map));
+ data.forEach(p=>{
+  const marker=L.circleMarker(p.xy,{radius:8,weight:1.5,color:"#f6e9c8",fillColor:palette[p.cats[0]],fillOpacity:.95});
+  marker.bindPopup(`<b>${p.name}</b><br>${p.tag}<br><small>Obyekt kartasini ko‘rish uchun belgini tanlang.</small>`);
+  marker.on("click",()=>showDetail(p));
+  p.cats.forEach(c=>marker.addTo(groups[c]));
+  markers.push({p,marker});
+ });
+ document.querySelectorAll("[data-layer]").forEach(ch=>ch.addEventListener("change",()=>{if(ch.checked)map.addLayer(groups[ch.dataset.layer]);else map.removeLayer(groups[ch.dataset.layer])}));
+ document.getElementById("resetMap").addEventListener("click",()=>{document.querySelectorAll("[data-layer]").forEach(ch=>{ch.checked=true;map.addLayer(groups[ch.dataset.layer])});document.getElementById("year").value=1400;updateYear();map.setView([40.15,66.6],6);document.getElementById("detail").innerHTML='<div class="tag">Xaritadan obyekt tanlang</div><h3>Tarixni makonda o‘rganing</h3><p>Shahar yoki yodgorlik belgisini tanlang. Bu yerda obyektning tarixiy ahamiyati va dars uchun savol ko‘rsatiladi.</p><div class="question">Boshlang‘ich savol: Samarqandning siyosiy va madaniy markaz sifatidagi mavqei qanday shakllangan?</div>'});
+}
+function showDetail(p){document.getElementById("detail").innerHTML=`<div class="tag">${p.tag}</div><h3>${p.name}</h3><p>${p.desc}</p><div class="question"><b>Muhokama savoli</b><br>${p.q}</div>`}
+const periodNotes=[[1370,"1370-yil: Temur Movarounnahrda hokimiyatni qo‘lga kiritib, Samarqandni poytaxtga aylantirdi."],[1405,"1405-yil: Temur vafotidan keyin vorislik uchun siyosiy kurashlar boshlandi."],[1409,"1409-yildan: Shohrux hukmronligi davrida Temuriylar siyosiy markazlari qayta shakllandi."],[1447,"1447-yil: Shohrux vafotidan keyingi siyosiy raqobat kuchaydi."],[1469,"1469-yil: Movarounnahr va Xurosondagi Temuriy siyosiy jarayonlar turli markazlar atrofida davom etdi."],[1507,"1507-yil: Shayboniyxon Hirotni egallashi bilan Xurosondagi Temuriylar hukmronligi yakunlandi. Bu sana butun hozirgi O‘zbekiston hududida bir vaqtda yuz bergan yagona o‘zgarishni anglatmaydi."]];
+function updateYear(){const y=+document.getElementById("year").value;document.getElementById("yearLabel").textContent=y;let note=periodNotes[0];periodNotes.forEach(p=>{if(y>=p[0])note=p});document.getElementById("periodNote").textContent=note[1];markers.forEach(({p,marker})=>{const active=y>=p.period[0]&&y<=p.period[1];marker.setStyle({opacity:active?1:.3,fillOpacity:active?.95:.15})})}
+document.getElementById("year").addEventListener("input",updateYear);
+document.getElementById("checkQuiz").addEventListener("click",()=>{const key={q1:"b",q2:"c",q3:"a",q4:"b",q5:"c"};let score=0,missing=[];Object.keys(key).forEach(q=>{const v=document.querySelector(`input[name="${q}"]:checked`);if(!v)missing.push(q);else if(v.value===key[q])score++});const out=document.getElementById("quizResult");if(missing.length){out.style.color="#e9c77f";out.textContent="Iltimos, barcha savollarga javob bering. Hozircha "+score+"/5 ta to‘g‘ri.";return}out.style.color="#9bd0b6";out.textContent=`Natija: ${score}/5. ${score===5?"A’lo! Barcha javoblar to‘g‘ri.":score>=3?"Yaxshi natija. Manbalar bo‘limini yana ko‘rib chiqing.":"Manbalar va dars metodikasi bo‘limini takrorlab, qayta urinib ko‘ring."}`});
+document.getElementById("retryQuiz").addEventListener("click",()=>{document.querySelectorAll('#quizBox input[type="radio"]').forEach(i=>i.checked=false);document.getElementById("quizResult").textContent=""});
+initMap();updateYear();
+</script>
+</body>
+</html>
